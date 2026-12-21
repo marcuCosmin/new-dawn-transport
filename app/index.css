@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* The --brand-* values come from brandColors (globals/globals.const.ts), written to :root by app/layout.tsx */
+@theme inline {
+  --color-lilac: var(--brand-lilac);
+  --color-lilac-deep: var(--brand-lilac-deep);
+  --color-ink: var(--brand-ink);
+  --color-soft: var(--brand-soft);
+  --color-gold: var(--brand-gold);
+  --color-cream: var(--brand-cream);
+  --color-plum: var(--brand-plum);
+  --color-sun-light: var(--brand-sun-light);
+  --color-sun: var(--brand-sun);
+  --color-sun-deep: var(--brand-sun-deep);
+}
+
+@theme {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, "Segoe UI", sans-serif;
+
+  /* 641px and 901px: the design's layouts end at max-width 640px and 900px */
+  --breakpoint-sm: 40.0625rem;
+  --breakpoint-md: 56.3125rem;
+
+  --text-display: clamp(3.6rem, 8.6vw, 7.4rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.035em;
+  --text-figure: clamp(7rem, 14vw, 11rem);
+  --text-figure--line-height: 0.78;
+  --text-figure--letter-spacing: -0.05em;
+  --text-section: clamp(2.6rem, 5vw, 4rem);
+  --text-section--line-height: 1;
+}
+
+@utility page-wrap {
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+@utility dawn-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-sun-light),
+    var(--color-sun) 45%,
+    var(--color-sun-deep) 70%,
+    var(--color-ink)
+  );
+}
+
+@utility btn {
+  display: inline-block;
+  padding: 1.05rem 1.9rem;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  font: 500 0.95rem/1 var(--font-sans);
+  letter-spacing: 0.03em;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+
+  &:hover {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+  }
+}
+
+@utility btn-solid {
+  @apply btn;
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+
+  &:hover {
+    border-color: var(--color-plum);
+    background-color: var(--color-plum);
+  }
+}
+
+@utility form-control {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid --alpha(var(--color-ink) / 35%);
+  color: var(--color-ink);
+  font: 400 1.05rem/1.3 var(--font-sans);
+  text-align: start;
+  appearance: none;
+
+  &:focus {
+    outline: none;
+    border-bottom-color: var(--color-ink);
+  }
+
+  &::placeholder {
+    color: --alpha(var(--color-soft) / 60%);
+  }
+
+  &[type="number"] {
+    appearance: textfield;
+  }
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-lilac);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-lilac);
+    color: var(--color-ink);
+    font: 400 1.06rem/1.7 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+
+  label {
+    color: var(--color-soft);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    * {
+      transition: none !important;
+    }
+  }
+}
