@@ -256,7 +256,7 @@ export const QuoteForm = () => {
       </p>
       <p
         role="status"
-        className="mt-[1.2rem] empty:hidden"
+        className="mt-[1.2rem] text-success empty:hidden"
       >
         {successMessage}
       </p>

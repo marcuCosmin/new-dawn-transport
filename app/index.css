@@ -13,6 +13,7 @@
   --color-sun: var(--brand-sun);
   --color-sun-deep: var(--brand-sun-deep);
   --color-error: var(--brand-error);
+  --color-success: var(--brand-success);
 }
 
 @theme {
