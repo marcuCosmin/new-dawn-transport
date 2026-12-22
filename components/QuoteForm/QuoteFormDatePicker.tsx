@@ -1,7 +1,8 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react"
 import dynamic from "next/dynamic"
-import { useId } from "react"
+import { useId, type Ref } from "react"
 
+import { QuoteFormError } from "./QuoteFormError"
 import { QuoteFormIcon } from "./QuoteFormIcon"
 
 const QuoteFormCalendar = dynamic(() =>
@@ -20,19 +21,24 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 })
 
 type QuoteFormDatePickerProps = {
+  ref: Ref<HTMLButtonElement>
   label: string
   value: Date | undefined
   onChange: (value: Date) => void
+  error?: string
 }
 
 export const QuoteFormDatePicker = ({
+  ref,
   label,
   value,
   onChange,
+  error,
 }: QuoteFormDatePickerProps) => {
   const id = useId()
   const labelId = `${id}-label`
   const valueId = `${id}-value`
+  const errorId = `${id}-error`
 
   return (
     <div className="flex flex-col gap-[.35rem]">
@@ -44,8 +50,11 @@ export const QuoteFormDatePicker = ({
       </label>
       <Popover>
         <PopoverButton
+          ref={ref}
           id={id}
           aria-labelledby={`${labelId} ${valueId}`}
+          aria-describedby={errorId}
+          data-invalid={error ? "" : undefined}
           onPointerEnter={preloadCalendar}
           onFocus={preloadCalendar}
           className="form-control flex cursor-pointer items-center justify-between gap-3 data-open:border-ink"
@@ -77,6 +86,10 @@ export const QuoteFormDatePicker = ({
           )}
         </PopoverPanel>
       </Popover>
+      <QuoteFormError
+        id={errorId}
+        message={error}
+      />
     </div>
   )
 }

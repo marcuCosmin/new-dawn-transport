@@ -12,6 +12,7 @@
   --color-sun-light: var(--brand-sun-light);
   --color-sun: var(--brand-sun);
   --color-sun-deep: var(--brand-sun-deep);
+  --color-error: var(--brand-error);
 }
 
 @theme {
@@ -91,6 +92,11 @@
   &:focus {
     outline: none;
     border-bottom-color: var(--color-ink);
+  }
+
+  &[aria-invalid="true"],
+  &[data-invalid] {
+    border-bottom-color: var(--color-error);
   }
 
   &::placeholder {

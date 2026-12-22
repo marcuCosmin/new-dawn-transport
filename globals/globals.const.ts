@@ -17,6 +17,7 @@ export const brandColors = {
   sunLight: "#ffbe14",
   sun: "#ff9a1a",
   sunDeep: "#ff7a1a",
+  error: "#b5000f",
 }
 
 export const sectionIds = {
